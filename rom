@@ -1,0 +1,74 @@
+`timescale 1ns / 1ps
+module rom(
+input [3:0]addr,
+input clk,en,
+output reg [4:0]out
+    );
+    reg [3:0]prev_addr;
+    reg [4:0] mem[15:0];
+    
+    initial            //Initialize memory with data
+    begin
+    mem[0]=5'b00000;
+    mem[1]=5'b00001;
+    mem[2]=5'b00010;
+    mem[3]=5'b00011;
+    mem[4]=5'b00100;
+    mem[5]=5'b00101;
+    mem[6]=5'b00110;
+    mem[7]=5'b00111;
+    mem[8]=5'b01000;
+    mem[9]=5'b01001;
+    mem[10]=5'b01010;
+    mem[11]=5'b01011;
+    mem[12]=5'b01111;
+    mem[13]=5'b10000;
+    mem[14]=5'b10001;
+    mem[15]=5'b10010;
+    end
+    
+    always @(posedge clk)
+    begin
+    if(en)
+    begin
+    prev_addr=addr;
+    out=mem[prev_addr];
+    end
+    else
+    out=mem[prev_addr];
+    end
+    
+endmodule
+
+
+
+//Testbench Code
+`timescale 1ns / 1ps
+module rom_tb();
+reg [3:0]addr;
+reg clk,en;
+wire [4:0]out;
+rom dut(addr,clk,en,out);
+initial
+clk=1;
+
+always
+#5 clk=~clk;
+
+initial
+begin
+addr=8;en=0;
+#10
+addr=15;en=1;
+#10
+addr=2;
+#10
+addr=5;
+#10
+en=0;
+#10
+addr=10;en=1;
+#10
+$stop;
+end
+endmodule
